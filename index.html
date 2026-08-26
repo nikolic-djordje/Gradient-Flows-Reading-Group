@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Evening Reading Seminar</title>
+
+<!--
+  =====================================================================
+  HOW TO EDIT THIS SITE (no coding experience needed)
+  =====================================================================
+  1. Seminar name & meeting info: search for "EDIT: seminar info" below.
+  2. Past speakers: search for "EDIT: speaker card" — copy one whole
+     <article class="card"> ... </article> block to add a new speaker,
+     and delete a block to remove one.
+  3. Mailing list sign-up: search for "EDIT: google form link" and
+     paste your own Google Form URL in place of the placeholder.
+  4. Colors/fonts live in the <style> section if you ever want to
+     change the look — each is labeled.
+  =====================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* ---- palette: a green library lamp lighting a reading room after hours ---- */
+    --ink-black:   #0f1a14;   /* page background */
+    --panel:       #16241c;  /* card / panel surface */
+    --panel-line:  #263a2c;  /* hairline borders on panels */
+    --lamp-amber:  #e8b44c;  /* glow, headings, accents */
+    --lamp-amber-dim: #a8823a;
+    --parchment:   #ede3ce;  /* primary text */
+    --sage:        #93a390;  /* muted / secondary text */
+    --stamp-red:   #b5453b;  /* due-date stamp red, used sparingly */
+  }
+
+  *{ box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  html,body{
+    margin:0; padding:0;
+    background: var(--ink-black);
+    color: var(--parchment);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.6;
+  }
+
+  a{ color: var(--lamp-amber); }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--lamp-amber);
+    outline-offset: 3px;
+  }
+
+  h1,h2,h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .mono{
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- header / lamp glow ---------- */
+  header{
+    position: relative;
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    top:-220px; left:50%;
+    transform: translateX(-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse at center, rgba(232,180,76,0.22) 0%, rgba(232,180,76,0.06) 45%, transparent 70%);
+    pointer-events:none;
+  }
+  header .eyebrow{
+    position:relative;
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.1rem;
+  }
+  header h1{
+    position:relative;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    color: var(--parchment);
+    text-shadow: 0 0 40px rgba(232,180,76,0.25);
+  }
+  header p.tagline{
+    position:relative;
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    color: var(--sage);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+  header .meet-info{
+    position:relative;
+    margin-top: 1.6rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--lamp-amber-dim);
+  }
+
+  /* ---------- nav: card-catalog drawer tabs ---------- */
+  nav{
+    display:flex;
+    justify-content:center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--panel-line);
+    flex-wrap: wrap;
+  }
+  nav button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--panel);
+    color: var(--sage);
+    border: 1px solid var(--panel-line);
+    border-bottom: none;
+    padding: 0.7rem 1.3rem 0.6rem;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    transform: translateY(1px);
+    transition: color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+  nav button:hover{ color: var(--parchment); }
+  nav button[aria-selected="true"]{
+    background: var(--ink-black);
+    color: var(--lamp-amber);
+    border-color: var(--panel-line);
+    transform: translateY(2px);
+  }
+
+  main{
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+  section[role="tabpanel"][hidden]{ display:none; }
+
+  section h2{
+    font-size: 1.6rem;
+    color: var(--parchment);
+    margin-bottom: 0.6rem;
+  }
+  section > .lede{
+    color: var(--sage);
+    margin-bottom: 2.2rem;
+  }
+
+  /* ---------- Home ---------- */
+  .home-block{ margin-bottom: 2.4rem; }
+  .home-block h3{
+    font-size: 1rem;
+    color: var(--lamp-amber);
+    margin-bottom: 0.5rem;
+  }
+  .home-block p{ color: var(--parchment); }
+
+  /* ---------- Past speakers: due-date cards ---------- */
+  .card-list{
+    display:flex;
+    flex-direction:column;
+    gap: 1.1rem;
+  }
+  .card{
+    position:relative;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    padding: 1.3rem 1.4rem 1.4rem 1.5rem;
+  }
+  .card .stamp{
+    position:absolute;
+    top: -12px;
+    right: 18px;
+    background: var(--ink-black);
+    border: 1.5px solid var(--stamp-red);
+    color: var(--stamp-red);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    transform: rotate(4deg);
+  }
+  .card .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .card h3{
+    font-size: 1.15rem;
+    color: var(--parchment);
+    margin-bottom: 0.25rem;
+    font-style: italic;
+  }
+  .card .speaker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--lamp-amber);
+    margin-bottom: 0.55rem;
+  }
+  .card p.note{
+    color: var(--sage);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* ---------- Join list: library card ---------- */
+  .library-card{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    padding: 2rem;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 34px,
+      var(--panel-line) 35px
+    );
+  }
+  .library-card h3{
+    font-size: 1.2rem;
+    color: var(--parchment);
+    margin-bottom: 0.6rem;
+  }
+  .library-card p{ color: var(--sage); margin-bottom: 1.4rem; }
+  .signup-btn{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration:none;
+    color: var(--ink-black);
+    background: var(--lamp-amber);
+    padding: 0.85rem 1.6rem;
+    border-radius: 4px;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .signup-btn:hover{
+    background: #f2c665;
+    transform: translateY(-1px);
+  }
+
+  footer{
+    text-align:center;
+    padding: 2rem 1rem 3rem;
+    color: var(--sage);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <!-- EDIT: seminar info -->
+  <span class="eyebrow mono">Reading Group &amp; Seminar</span>
+  <h1>Gradient Flows Reading Seminar</h1>
+  <p class="tagline">A biweekly gathering to discuss papers in gradient flows.</p>
+  <p class="meet-info">Tuesdays · 6:00 PM Central European Time · Zoom Room </p>
+</header>
+
+<nav role="tablist" aria-label="Site sections">
+  <button role="tab" aria-selected="true" aria-controls="panel-home" id="tab-home">Home</button>
+  <button role="tab" aria-selected="false" aria-controls="panel-speakers" id="tab-speakers" tabindex="-1">Past Speakers</button>
+  <button role="tab" aria-selected="false" aria-controls="panel-join" id="tab-join" tabindex="-1">Join the List</button>
+</nav>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+    <h2>About the seminar</h2>
+    <p class="lede">
+      We meet weekly to read one text closely and discuss it together — no
+      presentation required, just the reading and an hour of conversation.
+      Visitors are always welcome.
+    </p>
+
+    <div class="home-block">
+      <h3>This week</h3>
+      <p>
+        <!-- EDIT: replace with your current reading -->
+        We're reading a short essay on close reading itself — bring a copy,
+        marked up however you like.
+      </p>
+    </div>
+
+    <div class="home-block">
+      <h3>Where &amp; when</h3>
+      <p>Thursdays, 6:00–7:30&nbsp;PM, Room 214, Humanities Building. No sign-up needed to attend — just show up.</p>
+    </div>
+
+    <div class="home-block">
+      <h3>Want to speak?</h3>
+      <p>
+        We invite occasional guest speakers to introduce a text or share
+        their own work. If you'd like to lead a session, get in touch at
+        <a href="mailto:reading-group@example.edu">reading-group@example.edu</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PAST SPEAKERS ============ -->
+  <section id="panel-speakers" role="tabpanel" aria-labelledby="tab-speakers" hidden>
+    <h2>Past speakers</h2>
+    <p class="lede">A record of who has visited and what we read together.</p>
+
+    <div class="card-list">
+
+      <!-- EDIT: speaker card — copy this whole <article> block for each new entry -->
+      <article class="card">
+        <span class="stamp mono">№ 05</span>
+        <div class="meta">APRIL 2026</div>
+        <h3>On Rereading</h3>
+        <div class="speaker">Dr. Amara Osei — Dept. of Comparative Literature</div>
+        <p class="note">A session on why we return to the same books, built around two essays on memory and rereading.</p>
+      </article>
+
+      <article class="card">
+        <span class="stamp mono">№ 04</span>
+        <div class="meta">FEBRUARY 2026</div>
+        <h3>The Marginal Note as Argument</h3>
+        <div class="speaker">Prof. Daniel Voss — History &amp; Philosophy of Science</div>
+        <p class="note">Looked at annotated manuscripts as a form of argument in their own right.</p>
+      </article>
+
+      <article class="card">
+        <span class="stamp mono">№ 03</span>
+        <div class="meta">DECEMBER 2025</div>
+        <h3>Translating Silence</h3>
+        <div class="speaker">Yuki Tanaka — Visiting Fellow, Translation Studies</div>
+        <p class="note">On what gets lost, and what gets added, in translating poetry across languages.</p>
+      </article>
+
+      <article class="card">
+        <span class="stamp mono">№ 02</span>
+        <div class="meta">OCTOBER 2025</div>
+        <h3>Reading in Public</h3>
+        <div class="speaker">Prof. Marisol Reyes — Sociology</div>
+        <p class="note">A talk on the history of public reading rooms and what they tell us about shared attention.</p>
+      </article>
+
+      <article class="card">
+        <span class="stamp mono">№ 01</span>
+        <div class="meta">SEPTEMBER 2025</div>
+        <h3>Why Read Slowly</h3>
+        <div class="speaker">Dr. Elena Kovač — Founding organizer</div>
+        <p class="note">Our first session — the talk that started the seminar.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ JOIN THE LIST ============ -->
+  <section id="panel-join" role="tabpanel" aria-labelledby="tab-join" hidden>
+    <h2>Join the mailing list</h2>
+    <p class="lede">Get a short note before each session with the reading and any updates.</p>
+
+    <div class="library-card">
+      <h3>Sign up</h3>
+      <p>Takes about ten seconds — just your name and email.</p>
+      <!-- EDIT: google form link — replace the href below with your own Google Form URL -->
+      <a class="signup-btn" href="https://forms.gle/REPLACE-WITH-YOUR-FORM-LINK" target="_blank" rel="noopener noreferrer">Open sign-up form →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; <span id="year"></span> The Evening Reading Seminar
+</footer>
+
+<script>
+  // ---- tab switching ----
+  const tabs = document.querySelectorAll('[role="tab"]');
+  const panels = {
+    'tab-home': document.getElementById('panel-home'),
+    'tab-speakers': document.getElementById('panel-speakers'),
+    'tab-join': document.getElementById('panel-join'),
+  };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.tabIndex = -1;
+      });
+      Object.values(panels).forEach(p => p.hidden = true);
+
+      tab.setAttribute('aria-selected', 'true');
+      tab.tabIndex = 0;
+      panels[tab.id].hidden = false;
+    });
+  });
+
+  // basic keyboard arrow support between tabs
+  const tabList = document.querySelector('[role="tablist"]');
+  tabList.addEventListener('keydown', (e) => {
+    const tabArray = Array.from(tabs);
+    const currentIndex = tabArray.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    let newIndex = null;
+    if (e.key === 'ArrowRight') newIndex = (currentIndex + 1) % tabArray.length;
+    if (e.key === 'ArrowLeft') newIndex = (currentIndex - 1 + tabArray.length) % tabArray.length;
+    if (newIndex !== null) {
+      tabArray[newIndex].click();
+      tabArray[newIndex].focus();
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
